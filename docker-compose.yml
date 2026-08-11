@@ -1,0 +1,24 @@
+# Local/dev Postgres for environments where Docker is available.
+# NOTE: the current sandbox cannot run Docker (socket EACCES); dev there uses
+# the host Postgres on 127.0.0.1:5432 instead. This file is for real machines.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: downloader-bot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bot
+      POSTGRES_PASSWORD: bot
+      POSTGRES_DB: downloader_bot
+    ports:
+      - "5432:5432"
+    volumes:
+      - downloader-bot-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bot -d downloader_bot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  downloader-bot-pg:

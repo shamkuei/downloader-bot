@@ -1,0 +1,3 @@
+# pnpm 11 build-script approval. esbuild is required by tsx, vitest, drizzle-kit.
+allowBuilds:
+  esbuild: true
